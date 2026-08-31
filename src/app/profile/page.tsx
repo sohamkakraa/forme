@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForme } from "@/context/FormeContext";
-import Avatar2D from "@/components/Avatar2D";
+import AvatarCanvas from "@/components/AvatarCanvas";
 import { StepHeader, Btn, Label, Input, FadeIn } from "@/components/ui";
 import { SKIN_TONES } from "@/lib/constants";
 
@@ -151,7 +151,7 @@ export default function ProfilePage() {
               <div className="text-[11px] tracking-[4px] uppercase opacity-40 mb-6">
                 Preview
               </div>
-              <Avatar2D
+              <AvatarCanvas
                 measurements={measurements}
                 gender={profile.gender || "male"}
                 skinTone={skinTone}

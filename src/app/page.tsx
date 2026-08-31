@@ -21,7 +21,7 @@ export default function LandingPage() {
         }}
       >
         {/* Grid background */}
-        <div className="absolute inset-0 opacity-[0.03] grid-bg" />
+        <div className="absolute inset-0 opacity-[0.03] grid-bg pointer-events-none" />
 
         {/* Floating measurement annotations */}
         {[
@@ -32,7 +32,7 @@ export default function LandingPage() {
         ].map((a, i) => (
           <div
             key={i}
-            className="absolute opacity-[0.06] hidden md:block"
+            className="absolute opacity-[0.06] hidden md:block pointer-events-none"
             style={{
               top: a.top,
               left: a.left,
@@ -48,29 +48,31 @@ export default function LandingPage() {
           </div>
         ))}
 
-        <div className="text-[11px] tracking-[6px] uppercase mb-10 opacity-50">
-          AI-Powered Bespoke Design
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="text-[11px] tracking-[6px] uppercase mb-10 opacity-50">
+            AI-Powered Bespoke Design
+          </div>
+
+          <h1 className="font-heading font-light leading-[1.05] max-w-4xl mx-auto mb-8 text-[clamp(36px,8vw,96px)] -tracking-wide text-center">
+            Your wardrobe,
+            <br />
+            <em className="italic opacity-70">precisely</em> yours
+          </h1>
+
+          <p className="text-base leading-relaxed max-w-md opacity-45 font-light mb-12 text-center">
+            Design every piece to your exact measurements. Our AI builds your digital twin,
+            you craft the wardrobe, we find it in the real world.
+          </p>
+
+          <Link
+            href="/profile"
+            className="inline-block bg-forme-snow text-forme-dark px-12 py-4 text-xs tracking-[4px] uppercase
+              font-body transition-all duration-300 hover:bg-forme-warm hover:-translate-y-0.5
+              no-underline cursor-pointer"
+          >
+            Begin Building
+          </Link>
         </div>
-
-        <h1 className="font-heading font-light leading-[1.05] max-w-4xl mx-auto mb-8 text-[clamp(36px,8vw,96px)] -tracking-wide">
-          Your wardrobe,
-          <br />
-          <em className="italic opacity-70">precisely</em> yours
-        </h1>
-
-        <p className="text-base leading-relaxed max-w-md opacity-45 font-light mb-12">
-          Design every piece to your exact measurements. Our AI builds your digital twin,
-          you craft the wardrobe, we find it in the real world.
-        </p>
-
-        <Link
-          href="/profile"
-          className="bg-forme-snow text-forme-dark px-12 py-4 text-xs tracking-[4px] uppercase
-            font-body transition-all duration-300 hover:bg-forme-warm hover:-translate-y-0.5
-            no-underline"
-        >
-          Begin Building
-        </Link>
 
         <div className="absolute bottom-10 flex gap-8 md:gap-12 text-[10px] tracking-[3px] uppercase opacity-30">
           <span>Body Scan</span>

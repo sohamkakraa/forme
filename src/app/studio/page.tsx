@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useForme } from "@/context/FormeContext";
-import Avatar2D from "@/components/Avatar2D";
+import AvatarCanvas from "@/components/AvatarCanvas";
 import { StepHeader, Btn, Label, Input, Select, FadeIn } from "@/components/ui";
 import {
   GARMENT_TYPES, COLORS, FABRICS, CUT_TYPES, COLLAR_TYPES, CUFF_TYPES, PATTERNS,
@@ -372,7 +372,7 @@ export default function StudioPage() {
               <div className="text-[11px] tracking-[4px] uppercase opacity-40 mb-4 text-center">
                 Live Preview
               </div>
-              <Avatar2D
+              <AvatarCanvas
                 measurements={measurements}
                 gender={profile.gender}
                 selectedGarment={currentDesign}
